@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Change CHANGE-ME to your own shop code (10+ letters or numbers, no spaces or slashes).
+    // 2. Every device types this code once when it first opens the order board.
+    // 3. Anyone without the code cannot see or change orders.
+    match /shops/{shop}/{document=**} {
+      allow read, write: if shop == "CHANGE-ME";
+    }
+  }
+}
